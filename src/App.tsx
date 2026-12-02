@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SwissFlag } from './components/SwissFlag';
 import {
   Sparkles,
   ArrowRight,
@@ -287,7 +288,15 @@ export default function App() {
           q: '8. Can anyone else see my chat or my idea?',
           a: (
             <p>
-              No other users can see your drafts or conversations. Your data is stored anonymously, and you decide when and with whom to share your final Project Passport.
+              No other users can see your drafts or conversations. Terata application servers and session storage are hosted in Switzerland on{' '}
+              <a href="https://www.infomaniak.com/en" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                Infomaniak Cloud
+              </a>{' '}
+              (compliant with Swiss nLPD and GDPR — see{' '}
+              <a href="https://www.infomaniak.com/en/legal/confidentiality-policy" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                Infomaniak Privacy Policy
+              </a>
+              ). Your data is stored anonymously under your chosen alias, and only you decide when and with whom to share your Project Passport.
             </p>
           )
         },
@@ -296,7 +305,15 @@ export default function App() {
           q: '9. Is my idea used to train AI models?',
           a: (
             <p>
-              No. We do not use your ideas to train AI. To improve the quality of the dialogue, we only use anonymized annotations and corrections — for example, marking where a conversation went off track — never the content of your idea. FSIF Sp. z o.o. is a company registered in Poland, and we handle your data in line with the EU General Data Protection Regulation (GDPR).
+              No. Never. Terata runs on the Swiss open-source AI model{' '}
+              <a href="https://www.swiss-ai.org" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                Apertus 1.5 (70B)
+              </a>{' '}
+              (via{' '}
+              <a href="https://publicai.co" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                Public AI
+              </a>
+              ). Your ideas and conversations are processed strictly in real time to assist you and assemble your Project Passport — they are never used to train AI models and are never shared with third parties.
             </p>
           )
         },
@@ -448,7 +465,7 @@ export default function App() {
 
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="https://terata-production.up.railway.app/"
+              href="https://app.terata.pro/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white transition-colors"
@@ -480,7 +497,7 @@ export default function App() {
             <a href="#community" onClick={() => setMobileMenuOpen(false)} className="py-2 text-[#94A3B8] hover:text-cyan-400">Community</a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-2 text-[#94A3B8] hover:text-cyan-400">Contact Us</a>
             <a
-              href="https://terata-production.up.railway.app/"
+              href="https://app.terata.pro/"
               target="_blank"
               rel="noreferrer"
               className="mt-2 w-full text-center py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
@@ -540,7 +557,7 @@ export default function App() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
             <a
-              href="https://terata-production.up.railway.app/"
+              href="https://app.terata.pro/"
               target="_blank"
               rel="noreferrer"
               className="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white transition-colors flex items-center justify-center gap-2"
@@ -555,6 +572,40 @@ export default function App() {
             >
               See How It Works
             </a>
+          </div>
+
+          {/* 100% Swiss Confidential Stack Banner (Top of Hero) */}
+          <div className="mt-8 w-full max-w-3xl p-4 sm:p-5 rounded-2xl bg-[#101827]/85 border border-emerald-500/25 text-left shadow-lg">
+            <div className="flex items-start gap-3">
+              <SwissFlag className="w-5 h-5 mt-0.5" />
+              <div className="space-y-1.5 min-w-0">
+                <div className="text-xs sm:text-sm font-semibold text-white">
+                  100% Swiss Confidential Infrastructure · Zero AI Training on Your Ideas
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#94A3B8] leading-relaxed">
+                  Your ideas stay strictly confidential. Terata runs entirely on Swiss sovereign infrastructure — hosted on{' '}
+                  <a href="https://www.infomaniak.com/en" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                    Infomaniak Cloud (Switzerland)
+                  </a>{' '}
+                  under Swiss nLPD &amp; GDPR protection and powered by the Swiss open-source AI model{' '}
+                  <a href="https://www.swiss-ai.org" target="_blank" rel="noreferrer" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                    Apertus 1.5 (70B)
+                  </a>
+                  . Nothing you share is ever used to train AI or disclosed to third parties, and you can erase all data in one click.
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-[11px] font-['JetBrains_Mono'] text-cyan-400/90">
+                  <a href="https://www.infomaniak.com/en/legal/confidentiality-policy" target="_blank" rel="noreferrer" className="hover:underline">
+                    Infomaniak Privacy Policy ↗
+                  </a>
+                  <a href="https://www.swiss-ai.org" target="_blank" rel="noreferrer" className="hover:underline">
+                    Swiss AI / Apertus Docs ↗
+                  </a>
+                  <a href="https://publicai.co" target="_blank" rel="noreferrer" className="hover:underline">
+                    Public AI Gateway ↗
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Key Stats Bar */}
@@ -1310,7 +1361,7 @@ export default function App() {
               Send Christopher a couple of sentences about what you’re thinking. No grades, no boring forms — and your feedback helps us build the full version of Terata.
             </p>
             <a
-              href="https://terata-production.up.railway.app/"
+              href="https://app.terata.pro/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors"
@@ -1334,6 +1385,11 @@ export default function App() {
               <span className="text-slate-600">|</span>
               <span>
                 Safe Idea Structuring & Proof of Authorship Platform • MVP / Beta. All rights reserved. Built for students, researchers, and creators.
+              </span>
+              <span className="text-slate-600">|</span>
+              <span className="inline-flex items-center gap-1.5 text-slate-300">
+                <SwissFlag className="w-3.5 h-3.5" />
+                <span>Hosted in Switzerland (Infomaniak) · Swiss AI Apertus 1.5 (70B)</span>
               </span>
             </div>
           </div>
